@@ -237,6 +237,94 @@
             color: white;
         }
 
+        .homepage-picks {
+            margin-bottom: 20px;
+            padding: 14px;
+            background-color: #fdfbf3;
+            border: 1px solid #ecd98f;
+            border-radius: 6px;
+        }
+
+        .homepage-picks-head {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px 10px;
+            align-items: baseline;
+            margin-bottom: 12px;
+            color: #2c3e50;
+        }
+
+        .homepage-picks-head span {
+            color: #666;
+            font-size: 13px;
+        }
+
+        .homepage-slots {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+
+        .homepage-slot {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 110px;
+            padding: 8px;
+            background-color: white;
+            border: 1px dashed #ccc;
+            border-radius: 6px;
+            color: #999;
+            font-size: 12px;
+            text-align: center;
+        }
+
+        .homepage-slot.filled {
+            border: 1px solid #d4af37;
+            color: #2c3e50;
+        }
+
+        .homepage-slot img {
+            width: 64px;
+            height: 64px;
+            object-fit: cover;
+            border-radius: 4px;
+            margin-bottom: 6px;
+        }
+
+        .homepage-slot-remove {
+            position: absolute;
+            top: 4px;
+            right: 4px;
+            width: 22px;
+            height: 22px;
+            border: none;
+            border-radius: 50%;
+            background-color: #e74c3c;
+            color: white;
+            font-size: 14px;
+            line-height: 1;
+            cursor: pointer;
+        }
+
+        .homepage-picks .order-bar {
+            margin: 12px 0 0;
+        }
+
+        .btn-homepage {
+            background-color: white;
+            color: #8a6d0b;
+            border: 1px solid #d4af37;
+        }
+
+        .btn-homepage.on {
+            background-color: #d4af37;
+            color: #2c3e50;
+            font-weight: 600;
+        }
+
         .category-count {
             background-color: rgba(255, 255, 255, 0.2);
             border-radius: 10px;
@@ -562,6 +650,10 @@
                 flex: 1;
             }
 
+            .homepage-slots {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
             .toast {
                 left: 20px;
                 right: 20px;
@@ -596,9 +688,23 @@
             <!-- Items List -->
             <div class="items-section">
                 <h2 class="section-title">Current Products</h2>
+                <div class="homepage-picks">
+                    <div class="homepage-picks-head">
+                        <strong>Homepage picks</strong>
+                        <span>Up to 4 products shown on the homepage. Click &#9734; Homepage on a product to add it.</span>
+                    </div>
+                    <div class="homepage-slots" id="homepageSlots"></div>
+                    <div class="order-bar" id="homepageBar" style="display: none;">
+                        <span>Homepage picks changed — not saved yet.</span>
+                        <span class="order-bar-actions">
+                            <button type="button" class="btn-small btn-order-save" onclick="saveHomepagePicks()">Save homepage picks</button>
+                            <button type="button" class="btn-small btn-order-cancel" onclick="cancelHomepagePicks()">Cancel</button>
+                        </span>
+                    </div>
+                </div>
                 <div class="items-total" id="itemsTotal"></div>
                 <div class="order-bar" id="orderBar" style="display: none;">
-                    <span>Category order changed — numbers show the order on the homepage (after "All").</span>
+                    <span>Category order changed — numbers show the order on the Catalog page.</span>
                     <span class="order-bar-actions">
                         <button type="button" class="btn-small btn-order-save" onclick="saveCategoryOrder()">Save order</button>
                         <button type="button" class="btn-small btn-order-cancel" onclick="cancelCategoryOrder()">Cancel</button>
@@ -666,6 +772,6 @@
         </div>
     </div>
 
-    <script src="admin.js?v=2026-10-05-order"></script>
+    <script src="admin.js?v=2026-10-27-homepage"></script>
 </body>
 </html>

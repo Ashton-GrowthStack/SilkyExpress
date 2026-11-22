@@ -59,6 +59,8 @@ export default {
                 return handleDeleteItem(id, env, responseHeaders);
             } else if (path === '/reorder' && request.method === 'POST') {
                 return handleReorder(request, env, responseHeaders);
+            } else if (path === '/homepage' && request.method === 'POST') {
+                return handleHomepage(request, env, responseHeaders);
             } else {
                 return new Response(JSON.stringify({ error: 'Not found' }), {
                     status: 404,
@@ -265,6 +267,47 @@ async function handleReorder(request, env, headers) {
 
         const newContent = btoa(JSON.stringify(reordered, null, 2));
         await updateGitHubFile(env, CATALOG_PATH, newContent, catalogContent.sha, 'Catalog: reorder categories');
+
+        return new Response(JSON.stringify({ success: true }), {
+            status: 200,
+            headers: { ...headers, 'Content-Type': 'application/json' },
+        });
+    } catch (err) {
+        return new Response(JSON.stringify({ error: err.message }), {
+            status: 500,
+            headers: { ...headers, 'Content-Type': 'application/json' },
+        });
+    }
+}
+
+// Homepage picks: up to 4 item ids, in order. Each picked item gets
+// "homepage": 1-4 in catalog.json; every other item has it removed.
+async function handleHomepage(request, env, headers) {
+    const body = await request.json();
+    const ids = Array.isArray(body.ids) ? body.ids.filter(id => typeof id === 'string') : null;
+
+    if (!ids || ids.length > 4) {
+        return new Response(JSON.stringify({ error: 'Send up to 4 item ids' }), {
+            status: 400,
+            headers: { ...headers, 'Content-Type': 'application/json' },
+        });
+    }
+
+    try {
+        const catalogContent = await fetchCatalogWithSha(env);
+        const items = JSON.parse(atob(catalogContent.content));
+
+        items.forEach(item => {
+            const position = ids.indexOf(item.id);
+            if (position === -1) {
+                delete item.homepage;
+            } else {
+                item.homepage = position + 1;
+            }
+        });
+
+        const newContent = btoa(JSON.stringify(items, null, 2));
+        await updateGitHubFile(env, CATALOG_PATH, newContent, catalogContent.sha, 'Catalog: update homepage picks');
 
         return new Response(JSON.stringify({ success: true }), {
             status: 200,

@@ -397,3 +397,106 @@ function escapeHTML(text) {
 
 // Catalog page (catalog.html)
 document.addEventListener('DOMContentLoaded', loadCatalogPage);
+
+// Homepage - up to 4 products picked in admin ("homepage": 1-4 in catalog.json)
+function loadFeaturedProducts() {
+    const container = document.getElementById('featuredProducts');
+    if (!container) return;
+
+    fetch('catalog.json')
+        .then(response => response.json())
+        .then(items => {
+            const picks = (items || [])
+                .filter(item => item.homepage)
+                .sort((a, b) => a.homepage - b.homepage)
+                .slice(0, 4);
+            if (picks.length === 0) return;
+            featuredPicks = picks;
+
+            container.innerHTML = picks.map(item => `
+                <a class="featured-item" href="catalog.html">
+                    <span class="featured-item-category">${escapeHTML(item.category)}</span>
+                    <img src="${escapeHTML(item.image)}" alt="${escapeHTML(item.name)}" loading="lazy">
+                    <span class="featured-item-name">${escapeHTML(item.name)}</span>
+                </a>
+            `).join('');
+            container.hidden = false;
+
+            // Clicking a pick opens it large, with arrows to step through the picks
+            container.addEventListener('click', (e) => {
+                const card = e.target.closest('.featured-item');
+                if (!card) return;
+                e.preventDefault();
+                openPicksLightbox([...container.querySelectorAll('.featured-item')].indexOf(card));
+            });
+
+        })
+        .catch(err => console.error('Failed to load homepage picks:', err));
+}
+
+// Homepage picks pop-up: clicking a pick shows it large, with arrows to step through the picks
+let featuredPicks = [];
+
+function openPicksLightbox(index) {
+    let box = document.getElementById('picksLightbox');
+    if (!box) {
+        box = document.createElement('div');
+        box.id = 'picksLightbox';
+        box.className = 'picks-lightbox';
+        box.setAttribute('role', 'dialog');
+        box.setAttribute('aria-modal', 'true');
+        box.innerHTML = `
+            <button type="button" class="picks-lightbox-close" aria-label="Close">&times;</button>
+            <button type="button" class="picks-lightbox-arrow picks-lightbox-prev" aria-label="Previous product">&#8249;</button>
+            <figure class="picks-lightbox-figure">
+                <img alt="">
+                <figcaption>
+                    <span class="picks-lightbox-category"></span>
+                    <span class="picks-lightbox-name"></span>
+                    <span class="picks-lightbox-count"></span>
+                </figcaption>
+            </figure>
+            <button type="button" class="picks-lightbox-arrow picks-lightbox-next" aria-label="Next product">&#8250;</button>`;
+        document.body.appendChild(box);
+
+        box.addEventListener('click', (e) => {
+            if (e.target === box || e.target.closest('.picks-lightbox-close')) closePicksLightbox();
+            else if (e.target.closest('.picks-lightbox-prev')) showPick(Number(box.dataset.index) - 1);
+            else if (e.target.closest('.picks-lightbox-next')) showPick(Number(box.dataset.index) + 1);
+        });
+        document.addEventListener('keydown', (e) => {
+            if (!box.classList.contains('is-open')) return;
+            if (e.key === 'Escape') closePicksLightbox();
+            else if (e.key === 'ArrowLeft') showPick(Number(box.dataset.index) - 1);
+            else if (e.key === 'ArrowRight') showPick(Number(box.dataset.index) + 1);
+        });
+    }
+
+    box.classList.toggle('single', featuredPicks.length < 2);
+    showPick(index);
+    box.classList.add('is-open');
+    document.body.classList.add('picks-lightbox-open');
+    box.querySelector('.picks-lightbox-close').focus();
+}
+
+function showPick(index) {
+    const box = document.getElementById('picksLightbox');
+    const count = featuredPicks.length;
+    const i = ((index % count) + count) % count; // wrap round in both directions
+    const item = featuredPicks[i];
+    box.dataset.index = i;
+    box.querySelector('img').src = item.image;
+    box.querySelector('img').alt = item.name;
+    box.querySelector('.picks-lightbox-category').textContent = item.category;
+    box.querySelector('.picks-lightbox-name').textContent = item.name;
+    box.querySelector('.picks-lightbox-count').textContent = `${i + 1} / ${count}`;
+}
+
+function closePicksLightbox() {
+    const box = document.getElementById('picksLightbox');
+    if (box) box.classList.remove('is-open');
+    document.body.classList.remove('picks-lightbox-open');
+}
+
+// Homepage picks
+document.addEventListener('DOMContentLoaded', loadFeaturedProducts);

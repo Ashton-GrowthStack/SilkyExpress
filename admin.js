@@ -85,9 +85,15 @@ async function loadCatalogItems() {
         catalogItems = await response.json() || [];
 
         // Category order = order categories first appear in catalog.json,
-        // which is also the order of the filter buttons on the homepage
+        // which is also the order of the sections on the Catalog page
         categoryOrder = [...new Set(catalogItems.map(item => item.category))];
         savedCategoryOrder = [...categoryOrder];
+
+        homepagePicks = catalogItems
+            .filter(item => item.homepage)
+            .sort((a, b) => a.homepage - b.homepage)
+            .map(item => item.id);
+        savedHomepagePicks = [...homepagePicks];
 
         knownCategories = [...categoryOrder].sort((a, b) => a.localeCompare(b));
         renderCategoryOptions();
@@ -98,7 +104,7 @@ async function loadCatalogItems() {
     }
 }
 
-// ===== Category order (matches homepage filter button order) =====
+// ===== Category order (matches Catalog page section order) =====
 let catalogItems = [];
 let categoryOrder = [];
 let savedCategoryOrder = [];
@@ -107,6 +113,7 @@ function renderCatalogList() {
     const itemsList = document.getElementById('itemsList');
     const itemsTotal = document.getElementById('itemsTotal');
     updateOrderBar();
+    renderHomepagePicks();
 
     if (catalogItems.length === 0) {
         itemsList.innerHTML = '<div class="empty-state">No products yet. Add one below!</div>';
@@ -129,7 +136,7 @@ function renderCatalogList() {
             <div class="category-group">
                 <div class="category-heading">
                     <span class="category-title">
-                        <span class="category-position" title="Position on the homepage (after All)">${index + 1}</span>
+                        <span class="category-position" title="Position on the Catalog page">${index + 1}</span>
                         <span>${category}</span>
                         <span class="category-count">${groupItems.length}</span>
                     </span>
@@ -146,6 +153,7 @@ function renderCatalogList() {
                         <div class="item-category">${item.category}</div>
                     </div>
                     <div class="item-actions">
+                        <button type="button" class="btn-small btn-homepage ${homepagePicks.includes(item.id) ? 'on' : ''}" data-homepage="${item.id}" title="Show this product on the homepage">${homepagePicks.includes(item.id) ? '&#9733;' : '&#9734;'} Homepage</button>
                         <button class="btn-small btn-edit" onclick="editItem('${item.id}', '${item.name}', '${item.category}')">Edit</button>
                         <button class="btn-small btn-delete" onclick="deleteItem('${item.id}', '${item.name}')">Delete</button>
                     </div>
@@ -204,6 +212,80 @@ async function saveCategoryOrder() {
     } catch (err) {
         console.error('Error:', err);
         showToast(err.message || 'Failed to save order', 'error');
+    } finally {
+        bar.classList.remove('loading');
+    }
+}
+
+// ===== Homepage picks (up to 4 products shown on the homepage) =====
+const HOMEPAGE_MAX = 4;
+let homepagePicks = [];
+let savedHomepagePicks = [];
+
+function renderHomepagePicks() {
+    const slots = document.getElementById('homepageSlots');
+    const bar = document.getElementById('homepageBar');
+    if (!slots) return;
+
+    slots.innerHTML = Array.from({ length: HOMEPAGE_MAX }, (_, i) => {
+        const item = catalogItems.find(it => it.id === homepagePicks[i]);
+        if (!item) return `<div class="homepage-slot">Empty slot ${i + 1}</div>`;
+        return `
+            <div class="homepage-slot filled">
+                <button type="button" class="homepage-slot-remove" data-homepage="${item.id}" title="Remove from homepage">&times;</button>
+                <img src="${item.image}" alt="${item.name}">
+                <span>${i + 1}. ${item.name}</span>
+            </div>`;
+    }).join('');
+
+    if (bar) bar.style.display = homepagePicks.join('\n') !== savedHomepagePicks.join('\n') ? '' : 'none';
+}
+
+// ☆ Homepage button on each product, and × on each filled slot
+document.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-homepage]');
+    if (!btn) return;
+    const id = btn.dataset.homepage;
+    if (homepagePicks.includes(id)) {
+        homepagePicks = homepagePicks.filter(pick => pick !== id);
+    } else if (homepagePicks.length >= HOMEPAGE_MAX) {
+        showToast(`Homepage holds ${HOMEPAGE_MAX} — remove one first`, 'error');
+        return;
+    } else {
+        homepagePicks.push(id);
+    }
+    renderCatalogList();
+});
+
+function cancelHomepagePicks() {
+    homepagePicks = [...savedHomepagePicks];
+    renderCatalogList();
+}
+
+async function saveHomepagePicks() {
+    const bar = document.getElementById('homepageBar');
+    bar.classList.add('loading');
+    try {
+        const response = await fetch(`${WORKER_URL}/homepage`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-Admin-Passcode': currentPasscode,
+            },
+            body: JSON.stringify({ ids: homepagePicks }),
+        });
+
+        if (response.status === 401) {
+            lockAdmin();
+            throw new Error('Passcode incorrect');
+        }
+        if (!response.ok) throw new Error('Failed to save homepage picks');
+
+        await loadCatalogItems();
+        showToast('Homepage picks saved — live in about a minute', 'success');
+    } catch (err) {
+        console.error('Error:', err);
+        showToast(err.message || 'Failed to save homepage picks', 'error');
     } finally {
         bar.classList.remove('loading');
     }
@@ -598,7 +680,7 @@ async function deleteItem(id, name) {
 }
 
 // ===== Utilities =====
-// Shrink photos before upload so the homepage stays fast to load.
+// Shrink photos before upload so the Catalog page stays fast to load.
 // Big images are resized to at most 1000px and saved as JPEG; small ones are left alone.
 const UPLOAD_MAX_SIZE = 1000;
 const UPLOAD_KEEP_UNDER_BYTES = 300 * 1024;

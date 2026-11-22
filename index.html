@@ -34,7 +34,7 @@
         applyHeroTimeOfDay();
         setInterval(applyHeroTimeOfDay, 60 * 1000); // keep up with the clock while the page is open
     </script>
-    <link rel="stylesheet" href="styles.css?v=2026-11-22-wallf2">
+    <link rel="stylesheet" href="styles.css?v=2026-11-22-picks1">
 </head>
 <body>
     <!-- Navigation -->
@@ -106,75 +106,10 @@
                 <h1>Source Products from China at <span class="highlight">15-20% Lower Costs</span></h1>
                 <p>Global sourcing made simple. We connect you with verified manufacturers and handle every step.</p>
             </div>
-            <div class="catalog-section" id="catalog">
-                <div class="catalog-filters"></div>
-                <div class="catalog-carousel">
-                    <button class="catalog-arrow catalog-arrow-prev" type="button" aria-label="Previous products">
-                        <svg viewBox="0 0 48 48" preserveAspectRatio="none" aria-hidden="true">
-                            <defs>
-                                <!-- inner + middle = white, outer = shiny (metallic) gold -->
-                                <linearGradient id="catalogArrowGradPrevInner" gradientUnits="userSpaceOnUse" x1="18" y1="6" x2="38" y2="42">
-                                    <stop offset="0%" stop-color="#FFFFFF"/>
-                                    <stop offset="100%" stop-color="#E6EDF5"/>
-                                </linearGradient>
-                                <linearGradient id="catalogArrowGradPrevMid" gradientUnits="userSpaceOnUse" x1="18" y1="6" x2="38" y2="42">
-                                    <stop offset="0%" stop-color="#F7F9FC"/>
-                                    <stop offset="100%" stop-color="#D3DDE8"/>
-                                </linearGradient>
-                                <linearGradient id="catalogArrowGradPrevOuter" gradientUnits="userSpaceOnUse" x1="18" y1="6" x2="38" y2="42">
-                                    <stop offset="0%" stop-color="#9A7416"/>
-                                    <stop offset="22%" stop-color="#F6E27A"/>
-                                    <stop offset="40%" stop-color="#D4AF37"/>
-                                    <stop offset="58%" stop-color="#FFF4BF"/>
-                                    <stop offset="78%" stop-color="#C9A227"/>
-                                    <stop offset="100%" stop-color="#7A5C0E"/>
-                                </linearGradient>
-                            </defs>
-                            <g class="chevron chevron-outer">
-                                <path d="M20 6 L38 24 L20 42" stroke="url(#catalogArrowGradPrevOuter)"/>
-                            </g>
-                            <g class="chevron chevron-middle">
-                                <path d="M19 12 L31 24 L19 36" stroke="url(#catalogArrowGradPrevMid)"/>
-                            </g>
-                            <g class="chevron chevron-inner">
-                                <path d="M18 18 L24 24 L18 30" stroke="url(#catalogArrowGradPrevInner)"/>
-                            </g>
-                        </svg>
-                    </button>
-                    <div class="catalog-grid"></div>
-                    <button class="catalog-arrow catalog-arrow-next" type="button" aria-label="More products">
-                        <svg viewBox="0 0 48 48" preserveAspectRatio="none" aria-hidden="true">
-                            <defs>
-                                <!-- inner + middle = white, outer = shiny (metallic) gold -->
-                                <linearGradient id="catalogArrowGradNextInner" gradientUnits="userSpaceOnUse" x1="18" y1="6" x2="38" y2="42">
-                                    <stop offset="0%" stop-color="#FFFFFF"/>
-                                    <stop offset="100%" stop-color="#E6EDF5"/>
-                                </linearGradient>
-                                <linearGradient id="catalogArrowGradNextMid" gradientUnits="userSpaceOnUse" x1="18" y1="6" x2="38" y2="42">
-                                    <stop offset="0%" stop-color="#F7F9FC"/>
-                                    <stop offset="100%" stop-color="#D3DDE8"/>
-                                </linearGradient>
-                                <linearGradient id="catalogArrowGradNextOuter" gradientUnits="userSpaceOnUse" x1="18" y1="6" x2="38" y2="42">
-                                    <stop offset="0%" stop-color="#9A7416"/>
-                                    <stop offset="22%" stop-color="#F6E27A"/>
-                                    <stop offset="40%" stop-color="#D4AF37"/>
-                                    <stop offset="58%" stop-color="#FFF4BF"/>
-                                    <stop offset="78%" stop-color="#C9A227"/>
-                                    <stop offset="100%" stop-color="#7A5C0E"/>
-                                </linearGradient>
-                            </defs>
-                            <g class="chevron chevron-outer">
-                                <path d="M20 6 L38 24 L20 42" stroke="url(#catalogArrowGradNextOuter)"/>
-                            </g>
-                            <g class="chevron chevron-middle">
-                                <path d="M19 12 L31 24 L19 36" stroke="url(#catalogArrowGradNextMid)"/>
-                            </g>
-                            <g class="chevron chevron-inner">
-                                <path d="M18 18 L24 24 L18 30" stroke="url(#catalogArrowGradNextInner)"/>
-                            </g>
-                        </svg>
-                    </button>
-                </div>
+            <!-- Homepage picks: up to 4 products chosen in admin (filled by main.js) -->
+            <div class="featured-block" id="catalog">
+                <div class="featured-products" id="featuredProducts" hidden></div>
+                <a href="catalog.html" class="featured-see-all">Full Catalog <span class="featured-see-all-arrow">&rarr;</span></a>
             </div>
             <a href="#consultation" class="btn btn-primary catalog-cta" id="heroCta" data-variant="e">
                 <svg class="cta-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 9h12v2H6V9zm8 5H6v-2h8v2zm4-6H6V6h12v2z"/></svg>
@@ -459,6 +394,6 @@
         </div>
     </footer>
 
-    <script src="main.js?v=2026-11-22-nav1"></script>
+    <script src="main.js?v=2026-11-22-picks1"></script>
 </body>
 </html>
