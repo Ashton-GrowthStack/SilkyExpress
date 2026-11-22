@@ -2673,3 +2673,21 @@ body.picks-lightbox-open {
         right: 10px;
     }
 }
+
+/* Wallpaper F: when the clock flips between morning and night (5am / 5pm), the text and planes
+   fade to their new colours instead of snapping (the photos themselves fade over an hour) */
+.hero[data-variant="f"] .animated-element,
+.hero[data-variant="f"] .main-heading h1,
+.hero[data-variant="f"] .main-heading p,
+.hero[data-variant="f"] .main-heading .highlight {
+    transition: color 2s ease, text-shadow 2s ease;
+}
+
+.hero[data-variant="f"] .hero-plane,
+.hero[data-variant="f"] .hero-art .hero-topplane {
+    transition: fill 2s ease;
+}
+
+.hero[data-variant="f"] .hero-route {
+    transition: stroke 2s ease;
+}
