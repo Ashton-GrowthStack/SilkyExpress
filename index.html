@@ -9,7 +9,32 @@
         // Arriving at #gallery from another page: show the gallery from the very first paint
         if (location.hash === '#gallery') document.documentElement.classList.add('gallery-on-load');
     </script>
-    <link rel="stylesheet" href="styles.css?v=2026-11-22-nav1">
+    <script>
+        // Hero wallpaper: Morning 5am-5pm / Night 5pm-5am on each visitor's own clock (their
+        // phone / computer time, so every country gets its own look). Runs before the page is
+        // drawn, so night visitors never see a flash of the morning picture. Each change fades
+        // over about an hour (4:30-5:30). Sets --f-night (0 = morning, 1 = night) and classes
+        // on <html>: f-dark (night text/planes), f-day-any / f-night-any (which photo to load).
+        function heroHourNow() {
+            var now = new Date();
+            return now.getHours() + now.getMinutes() / 60;
+        }
+        function heroNightAmount(hour) {
+            var ramp = function (start) { return Math.min(1, Math.max(0, hour - (start - 0.5))); };
+            return 1 - ramp(5) + ramp(17);
+        }
+        function applyHeroTimeOfDay() {
+            var night = heroNightAmount(((heroHourNow() % 24) + 24) % 24);
+            var root = document.documentElement;
+            root.style.setProperty('--f-night', night.toFixed(3));
+            root.classList.toggle('f-dark', night >= 0.5);
+            root.classList.toggle('f-day-any', night < 1);
+            root.classList.toggle('f-night-any', night > 0);
+        }
+        applyHeroTimeOfDay();
+        setInterval(applyHeroTimeOfDay, 60 * 1000); // keep up with the clock while the page is open
+    </script>
+    <link rel="stylesheet" href="styles.css?v=2026-11-22-wallf1">
 </head>
 <body>
     <!-- Navigation -->
@@ -41,7 +66,30 @@
     </nav>
 
     <!-- Hero Section -->
-    <section class="hero" style="background-image: url('hero-bg.jpg'); background-size: cover; background-position: center;">
+    <section class="hero" id="hero" data-variant="f">
+        <!-- Wallpaper F planes (the photos themselves are CSS layers) -->
+        <div class="hero-art" aria-hidden="true">
+            <!-- Two planes in the side margins (wide screens only), never behind the content -->
+            <svg class="hero-art-side hero-art-side-left" viewBox="0 0 220 700" preserveAspectRatio="xMinYMin meet">
+                <path id="heroSideLeft" class="hero-route" d="M-30 640 C 70 560, 150 430, 135 280 S 90 60, 175 -40"/>
+                <g class="hero-plane">
+                    <path transform="scale(1.5) rotate(90) translate(-12 -12)" d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
+                    <animateMotion dur="16s" repeatCount="indefinite" rotate="auto"><mpath href="#heroSideLeft"/></animateMotion>
+                </g>
+            </svg>
+            <svg class="hero-art-side hero-art-side-right" viewBox="0 0 220 700" preserveAspectRatio="xMaxYMin meet">
+                <path id="heroSideRight" class="hero-route" d="M50 -40 C 40 90, 100 200, 260 290"/>
+                <g class="hero-plane">
+                    <path transform="scale(1.3) rotate(90) translate(-12 -12)" d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
+                    <animateMotion dur="12s" begin="-5s" repeatCount="indefinite" rotate="auto"><mpath href="#heroSideRight"/></animateMotion>
+                </g>
+            </svg>
+            <!-- Below 1280px: two small planes crossing the empty band above the badges -->
+            <div class="hero-art-topband">
+                <svg class="hero-topplane hero-topplane-1" viewBox="0 0 24 24"><path transform="rotate(90 12 12)" d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg>
+                <svg class="hero-topplane hero-topplane-2" viewBox="0 0 24 24"><path transform="rotate(-90 12 12)" d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg>
+            </div>
+        </div>
         <div class="hero-content">
             <div class="hero-badges">
                 <div class="animated-element element-1">

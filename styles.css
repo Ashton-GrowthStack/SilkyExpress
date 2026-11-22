@@ -2129,3 +2129,202 @@ html[data-cta="e"] .footer-cta:hover {
         display: none;
     }
 }
+
+/* ===== Hero wallpaper F: time of day (Morning 5am-5pm / Night 5pm-5am) =====
+   The clock code is a small script in index.html's <head>: it sets --f-night (0-1) and the
+   classes f-dark / f-day-any / f-night-any on <html> before the page is drawn.
+   Morning = sharp shipping-yard photo with a light wash; Night = the same scene at night with a
+   glowing map. Both pictures have the same framing, so the same sizing keeps them lined up.
+   The photo layers are enlarged 12% from the top-left so the bottom-right corner (where the
+   photo has an "AI generated" watermark) is always cropped off. */
+.hero[data-variant="f"] {
+    overflow: hidden;
+    background: #03060d none;
+    background-attachment: scroll;
+}
+
+.hero[data-variant="f"]::before,
+.hero[data-variant="f"]::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    background-size: cover, cover;
+    background-position: left top, left top;
+    transform: scale(1.12);
+    transform-origin: left top;
+}
+
+/* Morning (only downloaded when needed) */
+html.f-day-any .hero[data-variant="f"]::before {
+    background-image:
+        linear-gradient(rgba(240, 248, 255, 0.9) 0%, rgba(240, 248, 255, 0.6) 45%, rgba(240, 248, 255, 0.2) 100%),
+        url('global_shipping_hd.jpg');
+}
+
+/* Night - laid on top, faded in by --f-night (only downloaded when needed) */
+.hero[data-variant="f"]::after {
+    opacity: var(--f-night, 0);
+    transition: opacity 1.5s ease;
+}
+
+html.f-night-any .hero[data-variant="f"]::after {
+    background-image:
+        linear-gradient(rgba(0, 0, 0, 0.2) 0%, rgba(0, 0, 0, 0) 50%),
+        url('global_shipping_night2.jpg');
+}
+
+/* Planes: two in the side margins on wide screens, two small ones across the top below that */
+.hero-art {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 1;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.hero-art svg {
+    display: none;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.hero-art .hero-art-side {
+    width: 220px;
+}
+
+.hero-art .hero-art-side-right {
+    left: auto;
+    right: 0;
+}
+
+.hero-route {
+    fill: none;
+    stroke: rgba(44, 62, 80, 0.28);
+    stroke-width: 2;
+    stroke-dasharray: 3 10;
+    stroke-linecap: round;
+}
+
+.hero-plane {
+    fill: rgba(44, 62, 80, 0.75);
+}
+
+.hero-art-topband {
+    display: none;
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 60px;
+}
+
+.hero-art .hero-topplane {
+    display: block;
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    fill: rgba(44, 62, 80, 0.7);
+}
+
+.hero-art .hero-topplane-1 {
+    top: 12px;
+    left: -30px;
+    animation: heroTopRight 14s linear infinite;
+}
+
+.hero-art .hero-topplane-2 {
+    top: 36px;
+    left: calc(100% + 30px);
+    width: 15px;
+    height: 15px;
+    animation: heroTopLeft 19s linear -7s infinite;
+}
+
+@keyframes heroTopRight {
+    from { left: -30px; }
+    to { left: calc(100% + 30px); }
+}
+
+@keyframes heroTopLeft {
+    from { left: calc(100% + 30px); }
+    to { left: -30px; }
+}
+
+@media (min-width: 1280px) {
+    .hero[data-variant="f"] .hero-art-side {
+        display: block;
+    }
+}
+
+@media (max-width: 1279px) {
+    .hero[data-variant="f"] .hero-art-topband {
+        display: block;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-art .hero-topplane {
+        animation: none;
+        display: none;
+    }
+}
+
+/* Morning (light picture): dark text, and the product carousel made readable on light */
+html:not(.f-dark) .hero[data-variant="f"] .animated-element,
+html:not(.f-dark) .hero[data-variant="f"] .main-heading h1,
+html:not(.f-dark) .hero[data-variant="f"] .main-heading p {
+    color: var(--dark-charcoal);
+    text-shadow: 0 1px 2px rgba(255, 255, 255, 0.6);
+}
+
+html:not(.f-dark) .hero[data-variant="f"] .main-heading .highlight {
+    color: #a8841a;
+}
+
+html:not(.f-dark) .hero[data-variant="f"] .catalog-filter-btn {
+    background-color: rgba(255, 255, 255, 0.75);
+    color: var(--dark-charcoal);
+}
+
+html:not(.f-dark) .hero[data-variant="f"] .catalog-filter-btn:hover,
+html:not(.f-dark) .hero[data-variant="f"] .catalog-filter-btn.active {
+    background-color: var(--primary-gold);
+    color: var(--dark-charcoal);
+}
+
+html:not(.f-dark) .hero[data-variant="f"] .catalog-item {
+    background-color: var(--white);
+    box-shadow: 0 6px 18px rgba(44, 62, 80, 0.14);
+}
+
+html:not(.f-dark) .hero[data-variant="f"] .catalog-item-name {
+    color: var(--dark-charcoal);
+}
+
+html:not(.f-dark) .hero[data-variant="f"] .catalog-item-category {
+    color: #a8841a;
+}
+
+html:not(.f-dark) .hero[data-variant="f"] .catalog-arrow {
+    background-color: rgba(28, 39, 51, 0.7);
+    border-color: rgba(28, 39, 51, 0.85);
+}
+
+/* Night: white planes (text and carousel keep their normal light-on-dark look) */
+html.f-dark .hero[data-variant="f"] .hero-plane,
+html.f-dark .hero[data-variant="f"] .hero-art .hero-topplane {
+    fill: rgba(255, 255, 255, 0.85);
+}
+
+html.f-dark .hero[data-variant="f"] .hero-route {
+    stroke: rgba(255, 255, 255, 0.3);
+}
