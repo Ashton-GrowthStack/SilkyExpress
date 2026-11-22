@@ -2328,3 +2328,17 @@ html.f-dark .hero[data-variant="f"] .hero-art .hero-topplane {
 html.f-dark .hero[data-variant="f"] .hero-route {
     stroke: rgba(255, 255, 255, 0.3);
 }
+
+/* Night on phones: the photo's lit containers sit behind the product carousel, so give the
+   cards, category buttons and arrows a solid dark backing to keep the text readable */
+html.f-dark .hero[data-variant="f"] .catalog-item {
+    background-color: rgba(8, 12, 20, 0.88);
+}
+
+html.f-dark .hero[data-variant="f"] .catalog-filter-btn:not(.active):not(:hover) {
+    background-color: rgba(8, 12, 20, 0.7);
+}
+
+html.f-dark .hero[data-variant="f"] .catalog-arrow {
+    background-color: rgba(8, 12, 20, 0.6);
+}
