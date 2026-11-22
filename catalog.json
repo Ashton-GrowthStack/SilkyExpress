@@ -57,7 +57,8 @@
     "id": "item-1791218021170-jkcxnxqwm",
     "name": "Formwork Reconditioning Saw",
     "category": "Woodworking Machinery",
-    "image": "catalog/item-1791218021170-jkcxnxqwm.jpg"
+    "image": "catalog/item-1791218021170-jkcxnxqwm.jpg",
+    "homepage": 1
   },
   {
     "id": "item-1791219844197-liy7nqafc",
@@ -99,7 +100,8 @@
     "id": "item-1791220124576-udiqgqpcp",
     "name": "Road Cutting Machine",
     "category": "Construction Machinery",
-    "image": "catalog/item-1791220124576-udiqgqpcp.jpg"
+    "image": "catalog/item-1791220124576-udiqgqpcp.jpg",
+    "homepage": 2
   },
   {
     "id": "item-1791220127927-5yjln0x5x",
@@ -135,7 +137,8 @@
     "id": "item-1791221144414-o4hscw5nr",
     "name": "Paper Tube Precision Cutting Machine",
     "category": "Paper Tube Machinery",
-    "image": "catalog/item-1791221144414-o4hscw5nr.png"
+    "image": "catalog/item-1791221144414-o4hscw5nr.png",
+    "homepage": 3
   },
   {
     "id": "item-1791221148614-qaheiyvlv",
@@ -207,7 +210,8 @@
     "id": "item-1791224068763-yb1z0pim9",
     "name": "Vegetable Cutting Machine",
     "category": "Food Machinery",
-    "image": "catalog/item-1791224068763-yb1z0pim9.jpg"
+    "image": "catalog/item-1791224068763-yb1z0pim9.jpg",
+    "homepage": 4
   },
   {
     "id": "item-1791224072670-ft8xrssyt",
