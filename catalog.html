@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en" data-cta="e">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Factory Catalog - Silky Express</title>
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="stylesheet" href="styles.css?v=2026-11-22-nav1">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <img src="logo.png" alt="Silky Express" class="logo-img">
+                <span class="company-name">Silky Express</span>
+            </a>
+            <a href="index.html#consultation" class="cta-btn nav-cta-mobile">Request Consultation</a>
+            <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+                <span></span><span></span><span></span>
+            </button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html#services">Services</a></li>
+                <li><a href="index.html#how-it-works">How It Works</a></li>
+                <li><a href="catalog.html">Catalog</a></li>
+                <li class="has-dropdown">
+                    <span class="dropdown-label" tabindex="0">About Us</span>
+                    <ul class="dropdown">
+                        <li><a href="index.html#team">Our Team</a></li>
+                        <li><a href="index.html#about">Silky Express</a></li>
+                        <li><a href="index.html#gallery">Factory Gallery</a></li>
+                    </ul>
+                </li>
+                <li><a href="index.html#consultation" class="cta-btn" id="navCta"><span class="cta-glint" aria-hidden="true"></span><svg class="cta-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 9h12v2H6V9zm8 5H6v-2h8v2zm4-6H6V6h12v2z"/></svg><span class="cta-text"><span class="cta-main">Request Consultation</span><span class="cta-sub">Talk to our sourcing team</span></span><span class="cta-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 11h11.17l-4.88-4.88L12.7 4.7 20 12l-7.3 7.3-1.41-1.42L16.17 13H5z"/></svg></span></a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Factory Catalog -->
+    <section class="catalog-page" id="catalog-page">
+        <div class="catalog-hero">
+            <div class="container">
+                <h1 class="catalog-page-title">Factory Catalog</h1>
+                <p class="catalog-page-sub">Factory-direct machinery, quality-checked before it ships</p>
+            </div>
+        </div>
+        <div class="container">
+            <!-- Filled from catalog.json by main.js (admin panel additions show up here) -->
+            <div class="catalog-page-sections"></div>
+        </div>
+    </section>
+
+    <script src="main.js?v=2026-11-22-nav1"></script>
+</body>
+</html>

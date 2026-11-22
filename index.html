@@ -1,11 +1,15 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-cta="e">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Silky Express - Global Product Sourcing from China</title>
     <link rel="icon" type="image/png" href="logo.png">
-    <link rel="stylesheet" href="styles.css?v=2026-10-06-navfit2">
+    <script>
+        // Arriving at #gallery from another page: show the gallery from the very first paint
+        if (location.hash === '#gallery') document.documentElement.classList.add('gallery-on-load');
+    </script>
+    <link rel="stylesheet" href="styles.css?v=2026-11-22-nav1">
 </head>
 <body>
     <!-- Navigation -->
@@ -22,10 +26,16 @@
             <ul class="nav-links" id="navLinks">
                 <li><a href="#services">Services</a></li>
                 <li><a href="#how-it-works">How It Works</a></li>
-                <li><a href="#gallery" onclick="toggleGallery(event)" class="gallery-tab">Factory Gallery</a></li>
-                <li><a href="#team">Team</a></li>
-                <li><a href="#about">About Us</a></li>
-                <li><a href="#consultation" class="cta-btn">Request Consultation</a></li>
+                <li><a href="catalog.html">Catalog</a></li>
+                <li class="has-dropdown">
+                    <span class="dropdown-label" tabindex="0">About Us</span>
+                    <ul class="dropdown">
+                        <li><a href="#team">Our Team</a></li>
+                        <li><a href="#about">Silky Express</a></li>
+                        <li><a href="#gallery" onclick="toggleGallery(event)" class="gallery-tab">Factory Gallery</a></li>
+                    </ul>
+                </li>
+                <li><a href="#consultation" class="cta-btn" id="navCta"><span class="cta-glint" aria-hidden="true"></span><svg class="cta-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 9h12v2H6V9zm8 5H6v-2h8v2zm4-6H6V6h12v2z"/></svg><span class="cta-text"><span class="cta-main">Request Consultation</span><span class="cta-sub">Talk to our sourcing team</span></span><span class="cta-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 11h11.17l-4.88-4.88L12.7 4.7 20 12l-7.3 7.3-1.41-1.42L16.17 13H5z"/></svg></span></a></li>
             </ul>
         </div>
     </nav>
@@ -118,7 +128,11 @@
                     </button>
                 </div>
             </div>
-            <a href="#consultation" class="btn btn-primary catalog-cta">Request Consultation</a>
+            <a href="#consultation" class="btn btn-primary catalog-cta" id="heroCta" data-variant="e">
+                <svg class="cta-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 9h12v2H6V9zm8 5H6v-2h8v2zm4-6H6V6h12v2z"/></svg>
+                <span class="cta-text"><span class="cta-main">Request Consultation</span></span>
+                <span class="cta-arrow" aria-hidden="true">&rarr;</span>
+            </a>
         </div>
     </section>
 
@@ -397,6 +411,6 @@
         </div>
     </footer>
 
-    <script src="main.js?v=2026-10-06-navfit2"></script>
+    <script src="main.js?v=2026-11-22-nav1"></script>
 </body>
 </html>

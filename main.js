@@ -84,23 +84,23 @@ if (consultationForm) {
     });
 }
 
-// Handle page load with hash in URL
+// Page opened with a #hash (e.g. from the catalog page's menu).
+// Gallery: open straight away - it's already showing from the first paint (see index.html <head>).
+document.addEventListener('DOMContentLoaded', () => {
+    if (window.location.hash === '#gallery') {
+        openGallery();
+        document.documentElement.classList.remove('gallery-on-load');
+    }
+});
+
+// Other sections: the browser jumps there itself; once images have loaded,
+// correct the position if they pushed the section down
 window.addEventListener('load', () => {
-    if (window.location.hash) {
-        if (window.location.hash === '#gallery') {
-            setTimeout(() => {
-                openGallery();
-            }, 100);
-        } else {
-            const target = document.querySelector(window.location.hash);
-            if (target) {
-                setTimeout(() => {
-                    target.scrollIntoView({
-                        behavior: 'smooth'
-                    });
-                }, 100);
-            }
-        }
+    const hash = window.location.hash;
+    if (!hash || hash === '#gallery') return;
+    const target = document.querySelector(hash);
+    if (target && Math.abs(target.getBoundingClientRect().top) > 5) {
+        target.scrollIntoView({ behavior: 'instant' });
     }
 });
 
@@ -286,3 +286,114 @@ document.addEventListener('DOMContentLoaded', () => {
     initCatalogCarousel();
     loadCatalog();
 });
+
+// Catalog page - every product from catalog.json: category list on the left
+// (each one opens as a tab) and a search box above the products.
+const CATALOG_ALL = '__all';
+let catalogPageItems = [];
+let catalogPageCategories = [];
+
+function loadCatalogPage() {
+    const page = document.getElementById('catalog-page');
+    const container = document.querySelector('.catalog-page-sections');
+    if (!page || !container) return;
+
+    fetch('catalog.json')
+        .then(response => response.json())
+        .then(items => {
+            catalogPageItems = items || [];
+            // Category order = order categories first appear in catalog.json (set in admin)
+            catalogPageCategories = [...new Set(catalogPageItems.map(item => item.category))];
+            if (catalogPageItems.length === 0) {
+                container.innerHTML = '<div class="catalog-empty">Catalog coming soon</div>';
+                return;
+            }
+            renderCatalogSidebar(container);
+        })
+        .catch(err => {
+            console.error('Failed to load catalog:', err);
+            container.innerHTML = '<div class="catalog-empty">Failed to load catalog</div>';
+        });
+}
+
+function catalogItemsIn(category) {
+    return category === CATALOG_ALL
+        ? catalogPageItems
+        : catalogPageItems.filter(item => item.category === category);
+}
+
+function catalogCountText(count) {
+    return `${count} product${count === 1 ? '' : 's'}`;
+}
+
+function catalogCardsHTML(items) {
+    if (items.length === 0) return '<div class="catalog-empty">No products match your search</div>';
+    return items.map(item => `
+        <div class="catalog-card">
+            <img src="${escapeHTML(item.image)}" alt="${escapeHTML(item.name)}" loading="lazy">
+            <div class="catalog-card-body">
+                <span class="catalog-card-category">${escapeHTML(item.category)}</span>
+                <span class="catalog-card-name">${escapeHTML(item.name)}</span>
+            </div>
+        </div>`).join('');
+}
+
+function renderCatalogSidebar(container) {
+    const tabs = [CATALOG_ALL, ...catalogPageCategories];
+    container.innerHTML = `
+        <div class="cat-a">
+            <aside class="cat-a-side">
+                <div class="cat-a-side-title">Categories</div>
+                ${tabs.map(cat => `
+                    <button type="button" class="cat-a-tab" data-cat="${escapeHTML(cat)}">
+                        <span>${cat === CATALOG_ALL ? 'All products' : escapeHTML(cat)}</span>
+                        <span class="cat-count">${catalogItemsIn(cat).length}</span>
+                    </button>`).join('')}
+            </aside>
+            <div class="cat-a-main">
+                <div class="cat-a-head"><h2></h2><span></span></div>
+                <label class="cat-search">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+                    <input type="search" placeholder="Search products, e.g. saw, tube, rebar" aria-label="Search products">
+                </label>
+                <div class="cat-grid"></div>
+            </div>
+        </div>`;
+
+    const grid = container.querySelector('.cat-grid');
+    const input = container.querySelector('.cat-search input');
+    let category = CATALOG_ALL;
+
+    const update = (fade) => {
+        const query = input.value.trim().toLowerCase();
+        const items = catalogItemsIn(category).filter(item => !query
+            || item.name.toLowerCase().includes(query)
+            || item.category.toLowerCase().includes(query));
+        container.querySelectorAll('.cat-a-tab').forEach(tab => tab.classList.toggle('active', tab.dataset.cat === category));
+        container.querySelector('.cat-a-head h2').textContent = category === CATALOG_ALL ? 'All products' : category;
+        container.querySelector('.cat-a-head span').textContent = catalogCountText(items.length);
+        grid.innerHTML = catalogCardsHTML(items);
+        if (fade) {
+            // Short fade-in when switching category
+            grid.classList.remove('catalog-fade');
+            void grid.offsetWidth;
+            grid.classList.add('catalog-fade');
+        }
+    };
+
+    container.querySelectorAll('.cat-a-tab').forEach(tab => tab.addEventListener('click', () => {
+        category = tab.dataset.cat;
+        update(true);
+    }));
+    input.addEventListener('input', () => update(false));
+    update(true);
+}
+
+function escapeHTML(text) {
+    return String(text ?? '').replace(/[&<>"']/g, ch => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    })[ch]);
+}
+
+// Catalog page (catalog.html)
+document.addEventListener('DOMContentLoaded', loadCatalogPage);
