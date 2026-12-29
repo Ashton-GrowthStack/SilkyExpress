@@ -2042,11 +2042,99 @@ html[data-cta="e"] .footer-cta:hover {
         height: 18px;
     }
 
-    /* Phone top-bar button gets the gold pill look in option E */
+    /* Phones: the consultation button lives in the top bar only, not in the menu */
+    html[data-cta="e"] #navCta {
+        display: none;
+    }
+
+    /* Phone top-bar button: compact version of the menu-bar gold pill */
     html[data-cta="e"] .nav-cta-mobile {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 4px 4px 4px 9px;
         border-radius: 50px;
         background-image: linear-gradient(135deg, #ecd06a 0%, var(--primary-gold) 50%, #b8901f 100%);
         box-shadow: 0 4px 10px rgba(212, 175, 55, 0.35);
+    }
+
+    html[data-cta="e"] .nav-cta-mobile .cta-main {
+        font-weight: 700;
+    }
+
+    html[data-cta="e"] .nav-cta-mobile .cta-icon {
+        display: block;
+        width: 12px;
+        height: 12px;
+        fill: currentColor;
+        flex-shrink: 0;
+    }
+
+    html[data-cta="e"] .nav-cta-mobile .cta-arrow {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        background-color: var(--dark-charcoal);
+        color: var(--primary-gold);
+        animation: ctaNudge 3.5s ease-in-out infinite;
+    }
+
+    html[data-cta="e"] .nav-cta-mobile .cta-arrow svg {
+        width: 12px;
+        height: 12px;
+        fill: currentColor;
+    }
+
+    html[data-cta="e"] .nav-cta-mobile .cta-glint {
+        display: block;
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        overflow: hidden;
+        pointer-events: none;
+    }
+
+    html[data-cta="e"] .nav-cta-mobile .cta-glint::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -60%;
+        width: 40%;
+        height: 100%;
+        background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+        transform: skewX(-20deg);
+        animation: ctaShine 3.5s ease-in-out infinite;
+    }
+}
+
+/* Narrow phones: tighter pill so the "Silky Express" name still fits */
+@media (max-width: 400px) {
+    html[data-cta="e"] .nav-cta-mobile {
+        gap: 4px;
+        padding: 3px 3px 3px 7px;
+    }
+
+    html[data-cta="e"] .nav-cta-mobile .cta-arrow {
+        width: 18px;
+        height: 18px;
+    }
+}
+
+@media (max-width: 374px) {
+    html[data-cta="e"] .nav-cta-mobile .cta-icon {
+        display: none;
+    }
+}
+
+@media (max-width: 768px) and (prefers-reduced-motion: reduce) {
+    html[data-cta="e"] .nav-cta-mobile .cta-arrow,
+    html[data-cta="e"] .nav-cta-mobile .cta-glint::before {
+        animation: none;
     }
 }
 
