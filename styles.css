@@ -2112,6 +2112,26 @@ html[data-cta="e"] .footer-cta:hover {
     }
 }
 
+/* Phones: button text on two lines, and the "Silky Express" name is never cut short */
+@media (max-width: 480px) {
+    .logo,
+    .company-name {
+        flex-shrink: 0;
+    }
+
+    .company-name {
+        overflow: visible;
+    }
+
+    html[data-cta="e"] .nav-cta-mobile .cta-main {
+        display: block;
+        width: min-content;
+        white-space: normal;
+        line-height: 1.15;
+        text-align: left;
+    }
+}
+
 /* Narrow phones: tighter pill so the "Silky Express" name still fits */
 @media (max-width: 400px) {
     html[data-cta="e"] .nav-cta-mobile {
