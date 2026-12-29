@@ -2151,6 +2151,14 @@ html[data-cta="e"] .footer-cta:hover {
     }
 }
 
+/* Most phones have room for a slightly wider button */
+@media (min-width: 360px) and (max-width: 480px) {
+    html[data-cta="e"] .nav-cta-mobile {
+        gap: 8px;
+        padding: 4px 6px 4px 14px;
+    }
+}
+
 @media (max-width: 768px) and (prefers-reduced-motion: reduce) {
     html[data-cta="e"] .nav-cta-mobile .cta-arrow,
     html[data-cta="e"] .nav-cta-mobile .cta-glint::before {
