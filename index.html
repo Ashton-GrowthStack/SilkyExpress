@@ -35,6 +35,7 @@
         setInterval(applyHeroTimeOfDay, 60 * 1000); // keep up with the clock while the page is open
     </script>
     <link rel="stylesheet" href="styles.css?v=2026-12-29-navcta3">
+    <link rel="stylesheet" href="gallery-designs.css?v=4">
 </head>
 <body>
     <!-- Navigation -->
@@ -177,7 +178,7 @@
     </section>
 
     <!-- Gallery Section -->
-    <section class="gallery" id="gallery" aria-hidden="true">
+    <section class="gallery" id="gallery" data-variant="b" aria-hidden="true">
         <div class="container">
             <button class="gallery-close" onclick="closeGallery()" aria-label="Close gallery">&times;</button>
             <h2>Our Work</h2>
@@ -390,10 +391,12 @@
             </div>
             <div class="footer-bottom">
                 <p>&copy; 2026 Silky Express. All rights reserved.</p>
+                <p style="margin-top:10px;font-size:14px;line-height:1.7">Silky Express is operated by <span lang="zh-CN" style="white-space:nowrap">杭州智赞科技有限公司</span> (Hangzhou Zhizan Technology Co., Ltd.), a company registered in China.<br>Business registration no. <span style="white-space:nowrap">91330110MAEN431C8T</span></p>
             </div>
         </div>
     </footer>
 
-    <script src="main.js?v=2026-11-22-picks1"></script>
+    <script src="main.js?v=2026-12-29-gallery"></script>
+    <script src="gallery-designs.js?v=4"></script>
 </body>
 </html>

@@ -31,16 +31,6 @@ function toggleGallery(e) {
     }
 }
 
-// Handle clicks on gallery backdrop
-document.addEventListener('DOMContentLoaded', () => {
-    const gallery = document.getElementById('gallery');
-    if (gallery) {
-        gallery.addEventListener('click', (e) => {
-            if (e.target === gallery) closeGallery();
-        });
-    }
-});
-
 // Smooth scrolling for navigation links
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', function (e) {
